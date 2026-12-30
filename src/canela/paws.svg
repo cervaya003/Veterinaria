@@ -1,0 +1,4 @@
+<svg viewBox="0 0 440 74" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g data-part="paw-l"><path d="M88 20C88-6 176-6 176 20v18c0 22-18 32-44 32S88 60 88 38Z" fill="#F8E4C6"/><path d="M117 50v16M147 50v16" stroke="#C99C6B" stroke-width="5" stroke-linecap="round"/></g>
+  <g data-part="paw-r"><path d="M264 20c0-26 88-26 88 0v18c0 22-18 32-44 32s-44-10-44-32Z" fill="#F8E4C6"/><path d="M293 50v16M323 50v16" stroke="#C99C6B" stroke-width="5" stroke-linecap="round"/></g>
+</svg>

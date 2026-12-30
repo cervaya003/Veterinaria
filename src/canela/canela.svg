@@ -1,0 +1,71 @@
+<svg viewBox="0 0 440 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <clipPath id="eye-l"><ellipse cx="170" cy="152" rx="20" ry="22"/></clipPath>
+    <clipPath id="eye-r"><ellipse cx="270" cy="152" rx="20" ry="22"/></clipPath>
+    <clipPath id="torso"><path d="M84 420C84 316 138 254 220 254s136 62 136 166Z"/></clipPath>
+    <clipPath id="skull"><path d="M220 48c72 0 116 42 118 104 2 66-40 112-118 114-78-2-120-48-118-114C104 90 148 48 220 48Z"/></clipPath>
+  </defs>
+  <g data-part="body">
+    <g data-part="tail"><path d="M316 380C366 372 396 330 392 268c-1-16 20-18 23-2 10 78-34 140-94 148Z" fill="#B5652E"/><path d="M391 272c-2-20 20-24 24-6 3 14 3 26 2 38-12-4-22-14-26-32Z" fill="#F8E4C6"/></g>
+    <path d="M84 420C84 316 138 254 220 254s136 62 136 166Z" fill="#C9763B"/>
+    <g clip-path="url(#torso)">
+      <path d="M156 420c-6-76 18-128 64-134 46 6 70 58 64 134Z" fill="#F8E4C6"/>
+      <ellipse data-part="shadow" cx="220" cy="254" rx="112" ry="38" fill="#A2582A"/>
+    </g>
+    <path d="M160 268c32 46 88 46 120 0" fill="none" stroke="#13233A" stroke-width="22" stroke-linecap="round"/>
+    <g data-part="tag"><circle cx="220" cy="318" r="6" fill="none" stroke="#CFD9E6" stroke-width="4"/><circle cx="220" cy="342" r="22" fill="#DDF04B"/><g fill="#13233A"><ellipse cx="220" cy="348" rx="8" ry="6.500"/><circle cx="209.500" cy="341" r="3.200"/><circle cx="216" cy="335" r="3.400"/><circle cx="224" cy="335" r="3.400"/><circle cx="230.500" cy="341" r="3.200"/></g></g>
+  </g>
+  <g data-part="head">
+    <path d="M220 48c72 0 116 42 118 104 2 66-40 112-118 114-78-2-120-48-118-114C104 90 148 48 220 48Z" fill="#C9763B"/>
+    <g data-part="face">
+      <path d="M220 58c13 0 15 44 18 84 4 36 60 32 60 72 0 32-34 48-78 48s-78-16-78-48c0-40 56-36 60-72 3-40 5-84 18-84Z" fill="#F8E4C6"/>
+      <g data-part="brows" fill="#E3A05F"><ellipse data-part="brow-l" cx="166" cy="112" rx="15" ry="8" transform="rotate(-10 166 112)"/><ellipse data-part="brow-r" cx="274" cy="112" rx="15" ry="8" transform="rotate(10 274 112)"/></g>
+      <g data-part="open-l"><ellipse cx="170" cy="152" rx="20" ry="22" fill="#fff"/><g clip-path="url(#eye-l)"><g data-part="iris-l"><circle cx="170" cy="153" r="17" fill="#5A2E17"/><circle cx="170" cy="153" r="12.500" fill="#1C100C"/><circle cx="176" cy="146" r="5.500" fill="#fff"/><circle cx="164" cy="160" r="2.600" fill="#fff" opacity=".7"/></g><rect data-part="lid-l" x="146" y="82" width="48" height="48" fill="#B5652E"/></g></g>
+      <g data-part="open-r"><ellipse cx="270" cy="152" rx="20" ry="22" fill="#fff"/><g clip-path="url(#eye-r)"><g data-part="iris-r"><circle cx="270" cy="153" r="17" fill="#5A2E17"/><circle cx="270" cy="153" r="12.500" fill="#1C100C"/><circle cx="276" cy="146" r="5.500" fill="#fff"/><circle cx="264" cy="160" r="2.600" fill="#fff" opacity=".7"/></g><rect data-part="lid-r" x="246" y="82" width="48" height="48" fill="#B5652E"/></g></g>
+      <g fill="none" stroke="#2B1A14" stroke-width="6.500" stroke-linecap="round">
+        <path data-part="sleep-l" d="M151 152c8 13 30 13 38 0"/><path data-part="sleep-r" d="M251 152c8 13 30 13 38 0"/>
+        <path data-part="happy-l" d="M151 160c6-18 32-18 38 0"/><path data-part="happy-r" d="M251 160c6-18 32-18 38 0"/>
+      </g>
+    </g>
+    <g data-part="muzzle">
+      <g data-part="mouth"><path d="M186 220c22 12 46 12 68 0 2 34-10 54-34 54s-36-20-34-54Z" fill="#6B2327"/><path data-part="tongue" d="M202 244c10-8 26-8 36 0 3 24-3 42-18 42s-21-18-18-42Z" fill="#F08A8F"/></g>
+      <g data-part="held"><circle cx="220" cy="238" r="29" fill="#DDF04B"/><path d="M197 220c14 8 16 28 4 41M243 220c-14 8-16 28-4 41" fill="none" stroke="#fff" stroke-width="4"/></g>
+      <path data-part="wobble" d="M190 224q7-10 15 0t15 0 15 0 15 0" fill="none" stroke="#2B1A14" stroke-width="6" stroke-linecap="round"/>
+      <path data-part="smile" d="M220 198v16c-6 15-34 17-44 1M220 214c6 15 34 17 44 1" fill="none" stroke="#2B1A14" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M194 180c0-13 13-17 26-17s26 4 26 17c0 14-14 25-26 25s-26-11-26-25Z" fill="#2B1A14"/><ellipse cx="211" cy="173" rx="8" ry="4" fill="#fff" opacity=".42" transform="rotate(-14 211 173)"/>
+      <g fill="#D8B78E"><circle cx="172" cy="200" r="3"/><circle cx="162" cy="209" r="3"/><circle cx="268" cy="200" r="3"/><circle cx="278" cy="209" r="3"/></g>
+      <g data-prop="mask">
+        <path d="M150 186C122 168 104 160 84 158M290 186c28-18 46-26 66-28M156 238c-24 0-46-8-62-24M284 238c24 0 46-8 62-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <path d="M148 188q0-9 9-11 63-20 126 0 9 2 9 11v34c0 30-36 46-72 46s-72-16-72-46Z" fill="#BFDDFB"/>
+        <path d="M148 188q0-9 9-11 63-20 126 0 9 2 9 11v5q-72-24-144 0Z" fill="#fff"/>
+        <path d="M150 210q70-20 140 0M152 230q68-16 136 0" fill="none" stroke="#8FBBEA" stroke-width="4" stroke-linecap="round"/>
+        <path d="M212 214h16v11h11v16h-11v11h-16v-11h-11v-16h11Z" fill="#1B4B9B"/>
+      </g>
+    </g>
+    <g clip-path="url(#skull)"><g data-prop="goggles-strap"><path d="M80 138c30-8 44-6 62 2M360 138c-30-8-44-6-62 2" fill="none" stroke="#13233A" stroke-width="15"/></g></g>
+    <g data-part="ear-l"><path d="M150 62C112 44 70 74 56 128c-12 48-6 98 20 104 28 6 46-30 54-76 6-36 34-62 20-94Z" fill="#8E4A23"/><path d="M134 76C104 72 80 98 72 138c-6 30-6 56 4 66" fill="none" stroke="#A65B2E" stroke-width="7" stroke-linecap="round"/></g>
+    <g data-part="ear-r"><path d="M290 62c38-18 80 12 94 66 12 48 6 98-20 104-28 6-46-30-54-76-6-36-34-62-20-94Z" fill="#8E4A23"/><path d="M306 76c30-4 54 22 62 62 6 30 6 56-4 66" fill="none" stroke="#A65B2E" stroke-width="7" stroke-linecap="round"/></g>
+    <g data-prop="goggles">
+      <circle cx="170" cy="152" r="37" fill="#CFE3FF" fill-opacity=".34" stroke="#DDF04B" stroke-width="10"/><circle cx="270" cy="152" r="37" fill="#CFE3FF" fill-opacity=".34" stroke="#DDF04B" stroke-width="10"/>
+      <path d="M206 146q14-9 28 0" fill="none" stroke="#DDF04B" stroke-width="10"/><path d="M150 140q6-12 18-14M250 140q6-12 18-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g data-prop="foam">
+      <g fill="#DCE8F8"><circle cx="146" cy="76" r="26"/><circle cx="298" cy="76" r="27"/><circle cx="222" cy="62" r="34"/></g>
+      <g fill="#fff"><circle cx="132" cy="66" r="22"/><circle cx="166" cy="52" r="29"/><circle cx="206" cy="38" r="33"/><circle cx="250" cy="42" r="31"/><circle cx="286" cy="58" r="25"/><circle cx="312" cy="74" r="17"/></g>
+      <g><path d="M196 4c0-20 26-10 38-14 4-8 16-6 16 4 0 20-14 26-30 26s-24-6-24-16Z" fill="#DDF04B"/><circle cx="238" cy="-18" r="16" fill="#DDF04B"/><path d="M251-20l16 4-15 7Z" fill="#F08A2E"/><circle cx="242" cy="-22" r="3" fill="#13233A"/></g>
+    </g>
+    <g data-prop="nightcap">
+      <path d="M132 88C150 22 240-14 318 26c44 24 60 70 58 116l-22 2c-6-34-20-52-46-56Z" fill="#DDF04B"/>
+      <path d="M206 26c22-14 44-16 62-14l26 74-40 2ZM330 34c20 14 34 36 40 60l-26 12c-6-10-14-16-26-18Z" fill="#fff" opacity=".55"/>
+      <path d="M130 94c44-36 136-36 180 0" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/><circle cx="366" cy="156" r="21" fill="#fff"/>
+    </g>
+    <g data-prop="syringe-sweat"><path d="M318 74c10 14 16 22 16 31a16 16 0 0 1-32 0c0-9 6-17 16-31Z" fill="#9CCBFF"/><path d="M311 104q1 8 8 9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+  </g>
+  <g data-prop="syringe"><g transform="rotate(14 74 296)">
+    <path d="M22 296h58" stroke="#E6EEF8" stroke-width="6" stroke-linecap="round"/><rect x="6" y="283" width="20" height="26" rx="5" fill="#CFD9E6"/>
+    <rect x="-108" y="268" width="118" height="56" rx="10" fill="#fff"/><path d="M-62 276H2v40h-64Z" fill="#DDF04B"/><rect x="-74" y="273" width="13" height="46" rx="4" fill="#13233A"/>
+    <path d="M-42 268v18M-22 268v18M-2 268v18" stroke="#13233A" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-118" y="256" width="14" height="80" rx="7" fill="#CFD9E6"/><rect x="-158" y="289" width="42" height="14" fill="#CFD9E6"/><rect x="-170" y="270" width="16" height="52" rx="8" fill="#F08A2E"/>
+    <path d="M90 300c5 8 8 11 8 16a8 8 0 0 1-16 0c0-5 3-8 8-16Z" fill="#DDF04B"/>
+  </g></g>
+</svg>
