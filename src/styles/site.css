@@ -59,9 +59,11 @@
   .topbar-nav a[aria-current] { border-color: var(--color-ball); }
   .status { margin-left: auto; font-size: 0.83rem; font-weight: 550; text-align: right; line-height: 1.2; max-width: 9.5rem; }
   .status.is-open::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--color-ball); }
-  .bottomnav { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); height: var(--nav); padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid var(--color-line); }
-  .bottomnav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 0.83rem; font-weight: 600; color: var(--color-soft); }
+  .bottomnav { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-auto-flow: column; height: var(--nav); padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid var(--color-line); }
+  .bottomnav a, .bottomnav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 0.83rem; font-weight: 600; color: var(--color-soft); }
   .bottomnav a[aria-current] { color: var(--color-blue); }
+  .bottomnav button { color: var(--color-blue); }
+  .bottomnav button.is-hidden { display: none; }
   .bottomnav svg { transition: transform 0.6s var(--spring); }
   .bottomnav a[aria-current] svg { transform: translateY(-2px) scale(1.1); }
   .update { position: fixed; inset: auto 16px calc(var(--nav) + 12px); z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 460px; margin-inline: auto; padding: 12px 12px 12px 18px; border-radius: 14px; background: var(--color-ink); color: #fff; }
@@ -127,6 +129,7 @@
   .tile.is-active .tile-price { color: var(--color-ink); }
   .tile.is-active .tile-art { transform: rotate(-7deg) scale(1.13); }
   .tile:active { transform: scale(0.96); }
+  @media (max-width: 359px) { .tiles { gap: 8px; } .tile { gap: 7px; padding: 8px; font-size: 0.88rem; } .tile-art { width: 40px; } }
   .trail { display: none; }
 
   /* Urgencias */
@@ -142,6 +145,23 @@
   .modal-content { position: relative; display: grid; gap: 10px; padding: 24px 22px 20px; }
   .modal-content .title { padding-right: 48px; overflow-wrap: anywhere; }
   .modal-close { position: absolute; top: 12px; right: 12px; }
+  .install-dialog { overflow: hidden auto; outline: none; }
+  .install-art { height: 178px; overflow: hidden; background: var(--color-blue); }
+  .install-phone { display: grid; grid-template-columns: repeat(3, 76px); justify-content: center; gap: 22px 26px; transform: translateY(-42px); }
+  .install-phone > span { width: 76px; height: 76px; border-radius: 20px; background: rgb(255 255 255 / 0.13); }
+  .install-phone > .install-app { position: relative; border-radius: 20px; background: none; color: #fff; font-size: 0.83rem; font-weight: 650; text-align: center; animation: install-pop 0.9s 0.35s var(--spring) both; }
+  .install-app img { border-radius: 20px; box-shadow: 0 0 0 4px var(--color-ball); margin-bottom: 7px; }
+  .install-dialog .install-close { color: #fff; }
+  .install-dialog .install-close:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  .install-dialog .install-close:hover:not(:disabled) { background: rgb(255 255 255 / 0.16); }
+  .install-body { display: grid; gap: 14px; padding: 24px 22px 14px; }
+  .install-body > .button { margin-top: 6px; }
+  .install-body > .button:last-child { margin-bottom: 8px; }
+  .install-later { min-height: 48px; font-weight: 650; color: var(--color-soft); }
+  .install-steps { display: grid; gap: 12px; padding: 0; list-style: none; }
+  .install-steps li { display: flex; align-items: center; gap: 14px; }
+  .install-step-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: var(--color-panel); color: var(--color-blue); }
+  @keyframes install-pop { from { opacity: 0; transform: scale(0.3); } }
   .edit-dialog .modal-content { gap: 20px; }
   .edit-buttons { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
   .edit-remove { display: grid; gap: 14px; }

@@ -18,6 +18,7 @@ const PATHS = {
   plus: "M12 5v14M5 12h14",
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   download: "M12 4v12M7 11l5 5 5-5M5 20h14",
+  share: "M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2",
   clock: "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
 };
 

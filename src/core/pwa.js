@@ -1,12 +1,11 @@
 // App instalable (PWA): service worker, aviso de instalación.
 //
 // - Android / Chrome / Edge: el navegador dispara `beforeinstallprompt`; lo guardamos y mostramos nuestro propio
-//   botón «Instalar app» en el momento oportuno (no un aviso intrusivo al entrar).
-// - iPhone / iPad (Safari): no existe ese evento; se muestran las instrucciones «Compartir → Agregar a inicio».
+//   ventana (una vez) y la opción «Instalar» del menú.
+// - iPhone / iPad: no existe ese evento; se muestran las instrucciones «Compartir → Agregar a inicio».
 import van from "vanjs-core";
 
-const DISMISS_KEY = "veterinaria.install.dismissedAt";
-const DISMISS_DAYS = 7;
+const OFFERED_KEY = "veterinaria.install.offered";
 
 /** El evento guardado para lanzar la instalación cuando el usuario toque «Instalar». */
 let deferredPrompt = null;
@@ -17,9 +16,10 @@ export const updateReady = van.state(false);
 
 const userAgent = navigator.userAgent || "";
 export const isIos = /iphone|ipad|ipod/i.test(userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const isSafari = /safari/i.test(userAgent) && !/crios|fxios|edgios/i.test(userAgent);
-/** En iPhone solo Safari puede instalar: mostramos la guía ahí. */
-export const showIosGuide = isIos && isSafari && !isInstalled.val;
+/** En iPhone instalan los navegadores completos; los que abren Instagram o Facebook por dentro no dicen «Safari» y no pueden. */
+export const showIosGuide = isIos && /safari/i.test(userAgent) && !isInstalled.val;
+/** ¿Tiene caso ofrecer la instalación aquí y ahora? */
+export const installable = van.derive(() => !isInstalled.val && (canInstall.val || showIosGuide));
 
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
@@ -36,31 +36,32 @@ window.addEventListener("appinstalled", () => {
 /** Lanza el aviso nativo de instalación. Devuelve true si el usuario aceptó. */
 export async function promptInstall() {
   if (!deferredPrompt) return false;
-  deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice.catch(() => ({ outcome: "dismissed" }));
+  // Cada evento sirve una vez. Si la persona dice que no, el navegador puede mandar otro enseguida: no hay que borrarlo.
+  const event = deferredPrompt;
   deferredPrompt = null;
-  canInstall.val = false;
+  event.prompt();
+  const { outcome } = await event.userChoice.catch(() => ({ outcome: "dismissed" }));
+  canInstall.val = Boolean(deferredPrompt);
   return outcome === "accepted";
 }
 
-export function wasDismissedRecently() {
+/** La ventana de instalación se ofrece una sola vez por navegador. */
+export function wasOffered() {
   try {
-    const at = Number(localStorage.getItem(DISMISS_KEY));
-    return at && Date.now() - at < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+    return localStorage.getItem(OFFERED_KEY) !== null;
   } catch {
-    return false;
+    // Almacenamiento bloqueado: no se podría recordar, así que mejor no insistir en cada visita.
+    return true;
   }
 }
 
-export function rememberDismiss() {
+export function rememberOffer() {
   try {
-    localStorage.setItem(DISMISS_KEY, String(Date.now()));
+    localStorage.setItem(OFFERED_KEY, "1");
   } catch {
-    // Almacenamiento bloqueado: se volverá a ofrecer.
+    // Almacenamiento bloqueado.
   }
 }
-
-
 
 let registration = null;
 

@@ -23,7 +23,7 @@ function InstallCard() {
     if (isInstalled.val || !(canInstall.val || showIosGuide)) return span();
     return div(
       { class: "install" },
-      div(p({ class: "install-title" }, "Tenla a la mano"), p(canInstall.val ? "Instala Canela y pide sin buscar la página." : "En Safari toca Compartir y luego «Agregar a inicio».")),
+      div(p({ class: "install-title" }, "Tenla a la mano"), p(canInstall.val ? "Instala Canela y pide sin buscar la página." : "Toca Compartir y luego «Agregar a inicio».")),
       canInstall.val ? button({ type: "button", class: "button button-line", onclick: promptInstall }, Icon("download", "size-5"), "Instalar") : null,
     );
   };

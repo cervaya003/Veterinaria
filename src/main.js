@@ -5,6 +5,7 @@ import { applyUpdate, registerServiceWorker, updateReady } from "./core/pwa.js";
 import { navigate, startRouter } from "./core/router.js";
 import ContactPage from "./contact/ContactPage.js";
 import Emergency from "./layout/Emergency.js";
+import { installDialog, startInstallOffer } from "./layout/InstallDialog.js";
 import { editDialog } from "./ui/EditDialog.js";
 import { findService } from "./data/services.js";
 import HomePage from "./home/HomePage.js";
@@ -44,10 +45,11 @@ function render(path) {
 }
 
 const outlet = div();
-van.add(document.getElementById("app"), outlet, Emergency(), editDialog, () =>
+van.add(document.getElementById("app"), outlet, Emergency(), editDialog, installDialog, () =>
   updateReady.val ? div({ class: "update", role: "status" }, p("Hay una versión nueva."), button({ type: "button", class: "button button-line", onclick: applyUpdate }, "Actualizar")) : span(),
 );
 
 registerServiceWorker();
+startInstallOffer();
 // Si el almacenamiento del navegador tarda o falla, la página abre de todos modos.
 Promise.race([restore(), new Promise((resolve) => setTimeout(resolve, RESTORE_LIMIT_MS))]).then(() => startRouter(outlet, render));
