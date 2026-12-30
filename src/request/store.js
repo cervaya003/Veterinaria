@@ -1,7 +1,7 @@
 // Estado de la solicitud en curso y de lo que este dispositivo recuerda (datos, mascotas y solicitudes).
 import van from "vanjs-core";
 import { nightsBetween } from "../core/dates.js";
-import { forgetClient, loadClient, saveClient } from "../core/secureStorage.js";
+import { STORAGE_KEY, forgetClient, loadClient, saveClient } from "../core/secureStorage.js";
 import { CLINIC } from "../data/clinic.js";
 import { findService, priceOf } from "../data/services.js";
 
@@ -32,6 +32,20 @@ export async function restore() {
   requests.val = saved.requests ?? [];
 }
 export const persist = () => saveClient({ client, contacts: contacts.rawVal, pets: pets.rawVal, requests: requests.rawVal });
+
+/** Cambia una solicitud ya enviada (lo usa el panel). Relee antes de guardar, para no pisar lo que haya cambiado en otra pestaña. */
+export async function updateRequest(folio, changes) {
+  await restore();
+  requests.val = requests.rawVal.map((request) => (request.folio === folio ? { ...request, ...changes } : request));
+  await persist();
+}
+
+// Si el panel, abierto en otra pestaña, confirma una cita, aquí se ve sin recargar.
+window.addEventListener("storage", async ({ key }) => {
+  if (key !== STORAGE_KEY) return;
+  const saved = await loadClient();
+  if (saved) requests.val = saved.requests ?? [];
+});
 
 export async function forgetEverything() {
   Object.assign(client, EMPTY_CLIENT);

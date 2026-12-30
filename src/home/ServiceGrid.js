@@ -14,7 +14,7 @@ export default function ServiceGrid({ mood, onTouch }) {
   };
   const leave = () => (mood.val = "idle");
   return ul(
-    { class: "tiles" },
+    { class: "tiles", style: `--count:${Math.max(4, SERVICES.length)}` },
     SERVICES.map((service) => {
       const { id, name } = service;
       const price = lowestPrice(service);

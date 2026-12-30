@@ -21,7 +21,7 @@ export const whatsappLink = (request) => {
   const text = request
     ? `Hola, soy ${request.client.name}. Escribo por mi solicitud #${request.folio}: ${request.serviceName} para ${request.pet.name}. ${describeWhen(request)}.`
     : "Hola, quiero información para mi mascota.";
-  return `https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/52${CLINIC.whatsapp}?text=${encodeURIComponent(text)}`;
 };
 
 /** Archivo .ics: lo abren el calendario de iPhone, Android, Google y Outlook. */

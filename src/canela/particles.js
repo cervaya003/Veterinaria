@@ -1,4 +1,6 @@
 // Ambiente de cada servicio sobre un solo <canvas>: burbujas, viento, sueño y pelotas de festejo.
+// El lienzo no entiende variables de CSS: se le pasa el color ya resuelto.
+const accent = () => getComputedStyle(document.documentElement).getPropertyValue("--color-ball").trim();
 const TAU = Math.PI * 2;
 const random = (min, max) => min + Math.random() * (max - min);
 
@@ -53,13 +55,13 @@ export function createParticles(canvas) {
       context.stroke();
     },
     z: (p, fade) => letter("z", p, fade, "#fff"),
-    question: (p, fade) => letter("?", p, fade, "#DDF04B"),
+    question: (p, fade) => letter("?", p, fade, accent()),
     ball(p) {
       context.globalAlpha = 1;
       context.save();
       context.translate(p.x, p.y);
       context.rotate(p.age * p.spin);
-      context.fillStyle = "#DDF04B";
+      context.fillStyle = accent();
       context.beginPath();
       context.arc(0, 0, p.r, 0, TAU);
       context.fill();

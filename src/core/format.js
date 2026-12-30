@@ -1,3 +1,5 @@
+/** Para meter texto escrito por personas dentro de un dibujo SVG. */
+export const escapeMarkup = (text) => String(text).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 const money = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
 export const formatPrice = (value) => (value === null || value === undefined ? "Por cotizar" : money.format(value));
 // CDMX, Guadalajara y Monterrey tienen lada de 2 dígitos; el resto del país, de 3.

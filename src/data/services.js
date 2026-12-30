@@ -1,8 +1,10 @@
 import { CLINIC } from "./clinic.js";
+import { loadSite } from "./savedSite.js";
 
 // `mode` define cómo se pide un servicio: con hora (slot), por días (stay), un traslado (ride) o a convenir (quote).
-// Los precios pueden ser uno solo o por tamaño: { chico, mediano, grande }.
-export const SERVICES = [
+// Los precios pueden ser uno solo, por tamaño ({ chico, mediano, grande }) o null (por cotizar).
+// `active: false` lo quita de la página sin borrarlo.
+export const DEFAULT_SERVICES = [
   {
     id: "consulta",
     name: "Consulta",
@@ -57,6 +59,10 @@ export const SERVICES = [
   },
 ];
 
+export const ALL_SERVICES = loadSite().services ?? structuredClone(DEFAULT_SERVICES);
+/** Los que se ofrecen en la página. */
+export const SERVICES = ALL_SERVICES.filter(({ active }) => active !== false);
+
 export const findService = (id) => SERVICES.find((service) => service.id === id);
 
 export const ANIMALS = [
@@ -80,9 +86,10 @@ export const RIDES = [
 export const priceOf = (option, size = "mediano") => (option?.price && typeof option.price === "object" ? option.price[size] : option?.price);
 
 /** Precio más bajo de un servicio, para «Desde $…». Null si se cotiza. */
-export function lowestPrice({ mode, options }) {
-  const prices = mode === "ride" ? [CLINIC.transport.pickup, CLINIC.transport.dropoff] : options.flatMap(({ price }) => (price && typeof price === "object" ? Object.values(price) : [price]));
-  return prices.includes(null) ? null : Math.min(...prices);
+export function lowestPrice({ mode, options }, transport = CLINIC.transport) {
+  const prices = mode === "ride" ? [transport.pickup, transport.dropoff] : options.flatMap(({ price }) => (price && typeof price === "object" ? Object.values(price) : [price]));
+  const known = prices.filter((price) => typeof price === "number");
+  return known.length ? Math.min(...known) : null;
 }
 
 export const describePet = (pet) => {

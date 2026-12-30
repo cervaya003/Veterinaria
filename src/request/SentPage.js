@@ -1,6 +1,7 @@
 import van from "vanjs-core";
 import Scene from "../canela/Scene.js";
 import { isDemo } from "../core/api.js";
+import { CLINIC } from "../data/clinic.js";
 import { formatPrice } from "../core/format.js";
 import { canInstall, isInstalled, promptInstall, showIosGuide } from "../core/pwa.js";
 import { href } from "../core/router.js";
@@ -14,7 +15,7 @@ const { div, main, h1, p, a, button, dl, dt, dd, span } = van.tags;
 
 function downloadCalendar(request) {
   const url = URL.createObjectURL(new Blob([calendarFile(request)], { type: "text/calendar" }));
-  a({ href: url, download: `canela-${request.folio}.ics` }).click();
+  a({ href: url, download: `cita-${request.folio}.ics` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
@@ -23,7 +24,7 @@ function InstallCard() {
     if (isInstalled.val || !(canInstall.val || showIosGuide)) return span();
     return div(
       { class: "install" },
-      div(p({ class: "install-title" }, "Tenla a la mano"), p(canInstall.val ? "Instala Canela y pide sin buscar la página." : "Toca Compartir y luego «Agregar a inicio».")),
+      div(p({ class: "install-title" }, "Tenla a la mano"), p(canInstall.val ? `Instala ${CLINIC.shortName} y pide sin buscar la página.` : "Toca Compartir y luego «Agregar a inicio».")),
       canInstall.val ? button({ type: "button", class: "button button-line", onclick: promptInstall }, Icon("download", "size-5"), "Instalar") : null,
     );
   };

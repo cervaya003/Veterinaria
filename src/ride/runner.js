@@ -32,7 +32,7 @@ const BODY = `
   <path data-r="neck" fill="${FUR}"/><path data-r="chest" fill="${CREAM}"/>
   <g data-r="body-foam" fill="#fff"><circle cx="-52" cy="-118" r="15"/><circle cx="-28" cy="-124" r="20"/><circle cx="0" cy="-122" r="16"/><circle cx="22" cy="-120" r="11"/></g>
   <path data-r="collar" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
-  <g data-r="tag"><circle cy="15" r="11" fill="#DDF04B"/><circle cy="3" r="4" fill="none" stroke="#CFD9E6" stroke-width="2.500"/><g fill="${INK}"><ellipse cy="18" rx="4" ry="3.200"/><circle cx="-5" cy="14" r="1.700"/><circle cx="-1.800" cy="11" r="1.700"/><circle cx="1.800" cy="11" r="1.700"/><circle cx="5" cy="14" r="1.700"/></g></g>`;
+  <g data-r="tag"><circle cy="15" r="11" fill="var(--color-ball)"/><circle cy="3" r="4" fill="none" stroke="#CFD9E6" stroke-width="2.500"/><g fill="${INK}"><ellipse cy="18" rx="4" ry="3.200"/><circle cx="-5" cy="14" r="1.700"/><circle cx="-1.800" cy="11" r="1.700"/><circle cx="1.800" cy="11" r="1.700"/><circle cx="5" cy="14" r="1.700"/></g></g>`;
 
 const collect = (root) => Object.fromEntries([...root.querySelectorAll("[data-r]")].map((node) => [node.dataset.r, node]));
 const show = (node, visible) => (node.style.display = visible ? "" : "none");

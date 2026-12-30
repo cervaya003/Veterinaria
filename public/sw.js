@@ -1,8 +1,8 @@
 // Service worker de la app instalable.
-// - Páginas: primero la red; sin conexión, la última versión guardada.
+// - Páginas (el sitio y /admin): primero la red; sin conexión, la última versión guardada de cada una.
 // - /assets/* (nombre con hash) e /icons/*: de la caché.
 // - Las solicitudes y cualquier otro dato van siempre a la red y nunca se guardan aquí.
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `paginas-${VERSION}`;
 const ASSETS = `archivos-${VERSION}`;
 const KEEP = [PAGES, ASSETS];
@@ -27,12 +27,13 @@ self.addEventListener("message", (event) => {
 
 async function page(request) {
   const cache = await caches.open(PAGES);
+  const key = /^\/admin(\.html)?\/?$/.test(new URL(request.url).pathname) ? "/admin" : "/";
   try {
     const response = await fetch(request);
-    if (response.ok) cache.put("/", response.clone());
+    if (response.ok) cache.put(key, response.clone());
     return response;
   } catch {
-    return (await cache.match("/")) ?? Response.error();
+    return (await cache.match(key)) ?? Response.error();
   }
 }
 

@@ -1,7 +1,8 @@
 import van from "vanjs-core";
 import Scene, { BallArt } from "../canela/Scene.js";
 import { prefersReducedMotion } from "../core/motion.js";
-import { SERVICES } from "../data/services.js";
+import { CLINIC } from "../data/clinic.js";
+import { SERVICES, findService } from "../data/services.js";
 import BottomNav from "../layout/BottomNav.js";
 import Header from "../layout/Header.js";
 import PawTrail from "./PawTrail.js";
@@ -41,7 +42,7 @@ export default function HomePage() {
     mood.val = "idle";
   };
   const startTour = () => {
-    if (prefersReducedMotion() || !window.matchMedia("(hover: none)").matches || tour) return;
+    if (!SERVICES.length || prefersReducedMotion() || !window.matchMedia("(hover: none)").matches || tour) return;
     let index = 0;
     tour = setInterval(() => {
       if (!page.isConnected) return stopTour();
@@ -70,7 +71,7 @@ export default function HomePage() {
       Header("/"),
       div(
         { class: "wrap headline-wrap" },
-        h1({ class: "headline", "aria-label": "En buenas patas" }, span({ class: "headline-line" }, "En buenas"), br(), span({ class: "headline-line" }, "patas", ballSlot)),
+        h1({ class: "headline", "aria-label": CLINIC.slogan.join(" ") }, span({ class: "headline-line" }, CLINIC.slogan[0]), br(), span({ class: "headline-line" }, CLINIC.slogan[1], ballSlot)),
         span({ class: () => `ball-hint ${hinted.val && !thrown.val ? "is-visible" : ""}`, "aria-hidden": "true" }, "Lánzasela"),
       ),
     ),
@@ -84,7 +85,8 @@ export default function HomePage() {
           ServiceGrid({ mood, onTouch: stopTour }),
         ),
       ),
-      RideSection(),
+      // La historia trata de pasar por la mascota: sin ese servicio no tiene caso.
+      findService("traslado") ? RideSection() : null,
       VisitSection(),
     ),
     BottomNav("/"),

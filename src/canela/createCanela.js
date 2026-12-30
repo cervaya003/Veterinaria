@@ -17,6 +17,7 @@ const MOODS = {
   hospedaje: { prop: "nightcap", lids: 1, eyes: "sleep", roll: 9, sink: 40, breath: 2.4, wag: 0, ears: 6 },
   traslado: { prop: "goggles", mouth: 1, wind: 1, wag: 1.4, yaw: -0.55, sink: -6 },
   otro: { roll: 17, ears: -20, brow: -9, wag: 0.8 },
+  shy: { lids: 1, eyes: "happy", roll: -10, brow: 4, ears: 8, wag: 0.8, yaw: -0.5, pitch: 0.2 },
   alert: { ears: -26, brow: -8, sink: -14, wag: 0 },
   happy: { mouth: 0.9, lids: 1, eyes: "happy", ears: -10, wag: 2.2, sink: -8 },
 };

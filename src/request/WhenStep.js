@@ -103,7 +103,7 @@ export default function WhenStep() {
     return `Te llevamos a ${pet.name} al terminar.`;
   });
 
-  const transport = div(
+  const transport = CLINIC.transport.withServices && div(
     { class: "transport" },
     Switch({ label: `Recoger a ${pet.name} en casa`, hint: `Desde ${formatPrice(CLINIC.transport.pickup)}`, checked: Boolean(draft.ride.rawVal), onchange: (on) => setRide(on ? "both" : null) }),
     div({ class: () => (draft.ride.val ? "transport-options" : "hidden") }, rideChoices()),
@@ -122,10 +122,10 @@ export default function WhenStep() {
         p({ class: "field-error", "aria-live": "polite" }, () => errors.date.val),
         Choices({ name: "vaccines", title: "¿Tiene sus vacunas al día?", options: VACCINES, value: draft.vaccines, error: errors.vaccines, layout: "row" }),
         div({ class: "block" }, Field({ id: "note", label: `${service.noteLabel} (opcional)`, placeholder: service.notePlaceholder, multiline: true, maxlength: 400, value: draft.note.rawVal, oninput: (event) => (draft.note.val = event.target.value) })),
-        transport,
+        transport || null,
         rideNote,
       )
-    : div(h1({ class: "title" }, "¿Cuándo?"), isRide ? rideChoices() : null, DayPicker({ error: errors.date, onPick: pickDay }), timesHost, service.mode === "slot" ? transport : null, rideNote);
+    : div(h1({ class: "title" }, "¿Cuándo?"), isRide ? rideChoices() : null, DayPicker({ error: errors.date, onPick: pickDay }), timesHost, (service.mode === "slot" && transport) || null, rideNote);
 
   return {
     element,

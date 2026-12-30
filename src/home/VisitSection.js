@@ -1,5 +1,5 @@
 import van from "vanjs-core";
-import { today, fromKey } from "../core/dates.js";
+import { today, fromKey, groupedHours } from "../core/dates.js";
 import { formatPhone } from "../core/format.js";
 import { CLINIC } from "../data/clinic.js";
 import { whatsappLink } from "../request/describe.js";
@@ -18,7 +18,7 @@ export default function VisitSection({ heading = h2 } = {}) {
     ),
     dl(
       { class: "hours" },
-      CLINIC.hours.map(({ label, value, days }) => div({ class: days.includes(weekday) ? "is-today" : "" }, dt(label), dd(value))),
+      groupedHours().map(({ label, value, days }) => div({ class: days.includes(weekday) ? "is-today" : "" }, dt(label), dd(value))),
     ),
     div(
       { class: "visit-actions" },

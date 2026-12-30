@@ -1,29 +1,20 @@
 import van from "vanjs-core";
 import Scene from "../canela/Scene.js";
 import { today } from "../core/dates.js";
+import { findService } from "../data/services.js";
 import { href, navigate } from "../core/router.js";
 import BottomNav from "../layout/BottomNav.js";
 import Header from "../layout/Header.js";
 import MyContacts from "../contacts/MyContacts.js";
 import MyPets from "../pets/MyPets.js";
 import { describeWhen, whatsappLink } from "../request/describe.js";
+import { isCanceled, isClosedRequest, stagesOf } from "../request/stages.js";
 import { contacts, draft, forgetEverything, openRequest, pets, requests } from "../request/store.js";
 import Icon from "../ui/Icon.js";
 import Tabs from "../ui/Tabs.js";
 import Tag from "../ui/Tag.js";
 
 const { div, main, section, h1, h2, h3, p, a, button, ol, li, ul } = van.tags;
-
-/** Etapas según el servicio y el traslado. Las primeras dos existen siempre. */
-function stagesOf({ service, ride, pet }) {
-  const stages = [{ id: "recibida", name: "Recibida", hint: "Te confirmamos en breve." }, { id: "confirmada", name: "Confirmada" }];
-  const picksUp = ride === "pickup" || ride === "both";
-  if (picksUp) stages.push({ id: "en-camino", name: `Vamos por ${pet.name}` });
-  if (service !== "traslado" || ride !== "dropoff") stages.push({ id: "en-clinica", name: "En la veterinaria" });
-  if (service !== "traslado") stages.push({ id: "listo", name: "Listo" });
-  if (ride === "dropoff" || ride === "both") stages.push({ id: "en-casa", name: "De regreso en casa" });
-  return stages;
-}
 
 function ActiveRequest(request) {
   const stages = stagesOf(request);
@@ -48,10 +39,12 @@ function PastRequest(request) {
     if (pets.rawVal.some(({ id }) => id === request.pet.id)) draft.petId.val = request.pet.id;
     navigate(`/pedir/${request.service}/1`);
   };
+  // El dueño pudo quitar ese servicio o esa opción.
+  const available = findService(request.service)?.options.some(({ id }) => id === request.option);
   return li(
     { class: "past" },
-    div(h3(`${request.serviceName} para ${request.pet.name}`), p({ class: "muted" }, describeWhen(request))),
-    button({ type: "button", class: "button button-line", onclick: repeat }, "Pedir de nuevo"),
+    div(h3(`${request.serviceName} para ${request.pet.name}`), p({ class: "muted" }, `${isCanceled(request) ? "Cancelada. " : ""}${describeWhen(request)}`)),
+    available ? button({ type: "button", class: "button button-line", onclick: repeat }, "Pedir de nuevo") : null,
   );
 }
 
@@ -67,7 +60,7 @@ function ForgetButton() {
       : button({ type: "button", class: "link", onclick: () => (asking.val = true) }, "Borrar mis datos de este dispositivo");
 }
 
-const isPast = (request) => (request.to ?? request.date) < today() || ["listo", "en-casa"].includes(request.status);
+const isPast = (request) => (request.to ?? request.date) < today() || isClosedRequest(request);
 
 function RequestList() {
   return () => {

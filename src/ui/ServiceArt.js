@@ -2,7 +2,7 @@
 import van from "vanjs-core";
 
 const { svg } = van.tags("http://www.w3.org/2000/svg");
-const ink = "#13233A", blue = "#1B4B9B", ball = "#DDF04B", fur = "#C9763B", cream = "#F8E4C6", sky = "#BFDDFB";
+const ink = "#13233A", blue = "var(--color-blue)", ball = "var(--color-ball)", fur = "#C9763B", cream = "#F8E4C6", sky = "#BFDDFB";
 
 const ART = {
   consulta: `<path d="M22 12h-6v20a18 18 0 0 0 36 0V12h-6" fill="none" stroke="${blue}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 50v8a17 17 0 0 0 34 0v-9" fill="none" stroke="${blue}" stroke-width="7" stroke-linecap="round"/><circle cx="68" cy="40" r="13" fill="${ink}"/><circle cx="68" cy="40" r="7.500" fill="${ball}"/>`,

@@ -3,6 +3,7 @@
 import van from "vanjs-core";
 import { canInstall, installable, isIos, promptInstall, rememberOffer, wasOffered } from "../core/pwa.js";
 import { currentPath } from "../core/router.js";
+import { CLINIC } from "../data/clinic.js";
 import Icon from "../ui/Icon.js";
 
 const { button, dialog, div, h2, img, li, ol, p, span, strong } = van.tags;
@@ -27,12 +28,12 @@ const panel = dialog(
   { class: "modal install-dialog", tabindex: -1, "aria-labelledby": "install-title", onclick: (event) => event.target === panel && panel.close() },
   div(
     { class: "install-art", "aria-hidden": "true" },
-    div({ class: "install-phone" }, Array.from({ length: 4 }, () => span()), span({ class: "install-app" }, img({ src: "/icons/icon-192.png", alt: "", width: 76, height: 76 }), "Canela"), Array.from({ length: 4 }, () => span())),
+    div({ class: "install-phone" }, Array.from({ length: 4 }, () => span()), span({ class: "install-app" }, img({ src: "/icons/icon-192.png", alt: "", width: 76, height: 76 }), CLINIC.shortName), Array.from({ length: 4 }, () => span())),
   ),
   button({ type: "button", class: "icon-button modal-close install-close", "aria-label": "Cerrar", onclick: () => panel.close() }, Icon("close")),
   div(
     { class: "install-body" },
-    h2({ class: "title", id: "install-title" }, "Ten a Canela a la mano"),
+    h2({ class: "title", id: "install-title" }, `Ten a ${CLINIC.shortName} a la mano`),
     p("Instala la app y pide consulta, baño o vacunas con un toque, sin buscar la página."),
     isIos ? iosSteps() : null,
     isIos

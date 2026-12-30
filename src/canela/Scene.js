@@ -16,7 +16,7 @@ const POINTER_MEMORY_MS = 3500;
 export function BallArt() {
   return svg(
     { viewBox: "0 0 40 40", "aria-hidden": "true", class: "size-full" },
-    circle({ cx: 20, cy: 20, r: 20, fill: "#DDF04B" }),
+    circle({ cx: 20, cy: 20, r: 20, fill: "var(--color-ball)" }),
     path({ d: "M6 6c9 7 9 21 0 28M34 6c-9 7-9 21 0 28", fill: "none", stroke: "#fff", "stroke-width": "2.6" }),
   );
 }
@@ -79,7 +79,7 @@ export default function Scene({ variant, mood, ballSlot, ballNode, intro = "rise
     let target = null;
     if (ball && ["drag", "fly", "return"].includes(ball.state)) target = { x: ball.x + bounds.left, y: ball.y + bounds.top };
     else if (now - pointer.at < POINTER_MEMORY_MS) target = pointer;
-    else if (variant === "flow" && document.activeElement?.matches("input, textarea")) {
+    else if ((variant === "flow" || variant === "login") && document.activeElement?.matches("input, textarea")) {
       const rect = document.activeElement.getBoundingClientRect();
       target = { x: rect.left + Math.min(rect.width, 160), y: rect.top + rect.height / 2 };
     }

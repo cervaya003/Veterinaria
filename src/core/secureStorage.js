@@ -1,7 +1,7 @@
 // Datos del cliente recordados en ESTE navegador (nombre, dirección, mascotas y solicitudes).
 // Se guardan cifrados (AES-GCM 256) en localStorage; la llave no es exportable y vive en IndexedDB,
 // así que los datos copiados de localStorage no sirven en otro navegador.
-const STORAGE_KEY = "veterinaria.client.v1";
+export const STORAGE_KEY = "veterinaria.client.v1";
 const DB_NAME = "veterinaria-segura";
 const DB_STORE = "llaves";
 const KEY_ID = "cliente";

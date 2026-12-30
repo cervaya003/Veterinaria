@@ -1,12 +1,14 @@
 import "@fontsource-variable/figtree";
 import "./styles/site.css";
 import van from "vanjs-core";
+import { applyTheme } from "./core/theme.js";
 import { applyUpdate, registerServiceWorker, updateReady } from "./core/pwa.js";
 import { navigate, startRouter } from "./core/router.js";
 import ContactPage from "./contact/ContactPage.js";
 import Emergency from "./layout/Emergency.js";
 import { installDialog, startInstallOffer } from "./layout/InstallDialog.js";
 import { editDialog } from "./ui/EditDialog.js";
+import { CLINIC } from "./data/clinic.js";
 import { findService } from "./data/services.js";
 import HomePage from "./home/HomePage.js";
 import RequestPage from "./request/RequestPage.js";
@@ -43,6 +45,9 @@ function render(path) {
   if (page === "contacto") return ContactPage();
   return HomePage();
 }
+
+applyTheme(CLINIC.colors);
+document.title = `${CLINIC.name} | ${CLINIC.slogan.join(" ")}`;
 
 const outlet = div();
 van.add(document.getElementById("app"), outlet, Emergency(), editDialog, installDialog, () =>
